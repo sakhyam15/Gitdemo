@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xyphers.AI</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: #fff;
+            height: 100vh;
+            text-align: center;
+            font-family: system-ui;
+        }
+
+        .login-card {
+            width: 80%;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            height: calc(100% - 100px);
+            border-radius: 20px 20px 0 0;
+            max-width: 600px;
+            transition: all 0.6s;
+        }
+
+        .login-card-doc {
+            width: 94%;
+            margin: auto;
+            background: #1e293b;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            height: calc(100% - 60px);
+            border-radius: 10px 10px 0 0;
+            max-width: 600px;
+            transition: all 0.6s;
+        }
+        #card_2_1 {
+            height: auto;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 20px;
+        }
+
+        .login-card-share {
+            width: 94%;
+            margin: auto;
+            background: #1e293b;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            height: calc(100% - 60px);
+            border-radius: 10px 10px 0 0;
+            max-width: 600px;
+            transition: all 0.6s;
+            height: calc(100% - 60px);
+            overflow: auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            height: 100px;
+            padding: 25px 0;
+            transition: all 0.6s;
+        }
+
+        .smlogo {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            height: 60px;
+            padding: 10px 0;
+            transition: all 0.6s;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .btn-current-plan {
+            background: #1e293b !important;
+            color: #64748b !important;
+            border: 1px solid #375068 !important;
+            cursor: default !important;
+            pointer-events: none;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 20px;
+        }
+
+        .userinfo td {
+            padding: 0 4px;
+            line-height: 1;
+        }
+
+        .userinfo {
+            margin: auto;
+            padding: 3px 10px;
+            border-radius: 20px;
+            height: 40px;
+            background-color: #0f172a;
+            text-align: left;
+            display: inline-table;
+            color: #dbdbdb;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        #loader {
+            position: fixed;
+            z-index: 123;
+            bottom: 100px;
+            left: 50%;
+            margin-left: -15px;
+        }
+
+        .card {
+            max-width: 80px;
+            border: 0;
+            background-color: transparent !important;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+
+        .card-body {
+            padding: 0;
+            font-size: 40px;
+            line-height: 1;
+        }
+
+        .card_title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 12px;
+            text-align: center;
+            width: 100%;
+            height: 20px;
+            color: #fff;
+        }
+
+        #item_box_list,
+        #item_box_list2,
+        #item_box_list_shared_acc,
+        #item_box_list_shared_req {
+            width: 100%;
+            height: calc(100% - 155px);
+            overflow-y: auto;
+            padding-top: 20px;
+            text-align: left;
+        }
+
+        .text_over {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-group {
+            --bs-list-group-color: #ffffff;
+            --bs-list-group-bg: #ffffff00;
+            --bs-list-group-border-color: #375068;
+            --bs-list-group-item-padding-y: 1rem;
+            padding-bottom: 90px;
+        }
+
+        #card_doc_shared_box .list-group {
+            padding-bottom: 20px;
+        }
+
+        .form-check-input {
+            --bs-form-check-bg: #1e293b00;
+        }
+
+        .font_size_bg {
+            font-size: 25px;
+        }
+
+        #share_btns {
+            width: 90%;
+            padding: 10px;
+            background-color: #0041ab;
+            border-radius: 10px 10px 0 0;
+            height: 90px;
+            overflow: hidden;
+            display: none;
+            position: fixed;
+            bottom: 0px;
+            left: 5%;
+        }
+
+        #infopopup {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff45;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1111;
+        }
+
+        .modalcontent {
+            width: 90%;
+            height: auto;
+            display: inline-table;
+            color: #323232;
+            background-color: #ededed;
+            border: 1px solid #585858;
+            border-radius: 15px;
+            position: absolute;
+            bottom: 30px;
+            left: 5%;
+            overflow: hidden;
+            text-align: left;
+            max-height: 70%;
+        }
+
+        .modalheader {
+            width: 100%;
+            height: 45px;
+            padding: 10px;
+            color: #fff;
+            background-color: #2d67ff;
+        }
+
+        .modaltitle {
+            font-size: 16px;
+            float: left;
+        }
+
+        .modalclose {
+            font-size: 16px;
+            float: right;
+            text-decoration: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 1px 10px;
+        }
+
+        .modalbody {
+            width: 100%;
+            height: calc(100% - 45px);
+            font-size: 15px;
+            padding: 10px;
+        }
+
+        .modalbody table {
+            width: 100%;
+        }
+
+        .modalbody td {
+            padding: 5px;
+        }
+
+        #link_box {
+            display: none;
+            width: 100%;
+            min-height: 500px;
+        }
+
+        .btns_grp a {
+
+            width: 100%;
+            height: 50px;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: #fff;
+            padding: 12px;
+
+        }
+
+        .link_tbl1 td,
+        .link_tbl2 td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .link_tbl1 {
+            font-size: 20px;
+            margin: 30px auto;
+        }
+
+        .link_tbl2 {
+            font-size: 13px;
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        #link_txt {
+            text-align: left;
+            word-break: break-all;
+        }
+
+        .link_box_txt1 {
+            width: 100%;
+            height: auto;
+            display: inline-table;
+            padding: 10px;
+            background-color: #f4f4f4;
+            color: #555;
+            border-radius: 20px;
+
+        }
+
+        .btns_grp {
+            width: 100%;
+            padding: 20px 10px;
+        }
+
+        #icon_vault {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 100px;
+            color: #25d366;
+            overflow: hidden;
+
+            margin: auto;
+            border-radius: 50%;
+            margin-bottom: 30px;
+        }
+
+        #icon_vault img {
+            height: 100%;
+            width: 100%;
+        }
+
+
+        .expired-illustration {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 35px;
+            margin-top: 20px;
+        }
+
+        .expired-illustration img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.95;
+            filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.25));
+        }
+
+        #card_1 {
+            width: 80%;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            height: calc(100% - 100px);
+            border-radius: 20px 20px 0 0;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            /*justify-content: center;*/
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hide_li {
+            display: none;
+        }
+
+        .list-group-item.header {
+            background-color: #0047b0;
+            color: #fff;
+            cursor: pointer;
+            padding: 10px 10px 10px 20px;
+        }
+
+        .bdr_box {
+            border: 1px solid #fff;
+            border-radius: 10px;
+            padding-bottom: 10px;
+        }
+
+        .ddl_countrycode {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            background-color: #f4f4f4;
+            border-radius: 8px;
+            padding: 8px 2px 8px 8px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .txt_countrycode {
+            width: calc(100% - 20px);
+            height: 100%;
+            float: left;
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .icon_ddl {
+            width: 19px;
+            height: 100%;
+            float: right;
+            text-align: center;
+        }
+
+        #ddl_box_country {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #00000081;
+            z-index: 10000;
+            padding: 15% 10%;
+            display: none;
+        }
+
+        .main_box_country {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            background-color: #7b7b7b;
+            padding: 10px;
+        }
+
+        .main_box_country_head {
+            width: 100%;
+            height: 50px;
+        }
+
+        .main_box_country_body {
+            width: 100%;
+            overflow: auto;
+            height: calc(100% - 51px);
+        }
+
+        .main_box_country ul {
+            width: 100%;
+            padding: 0;
+        }
+
+        .main_box_country li {
+            list-style: none;
+            width: 100%;
+            height: 40px;
+            padding: 5px;
+            font-size: 18px;
+            background-color: #555b5e;
+            border-bottom: 1px solid #9d9d9d;
+            border-top: 1px solid #000000;
+            cursor: pointer;
+        }
+
+/*        for upgrade changes*/
+        .plan-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .plan-badge--free {
+            background: #375068;
+            color: #cbd5e1;
+        }
+
+        .plan-badge--pro {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #1e293b;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #25d366;
+            transition: width 0.3s ease;
+        }
+
+        .payment-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #1e3a5f;
+            list-style: none;
+        }
+
+            .payment-item:last-child {
+                border-bottom: none;
+            }
+
+        .payment-main,
+        .payment-sub {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .payment-sub {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .payment-item-empty {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 10px 0;
+            list-style: none;
+        }
+
+        .toast {
+            display: none;
+            position: fixed;
+            left: 50%;
+            bottom: 110px;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: #1e293b;
+            border: 1px solid #375068;
+            border-radius: 12px;
+            padding: 12px 15px;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .toast--success {
+            border-color: #25d366;
+        }
+
+        .toast--warning {
+            border-color: #f59e0b;
+        }
+
+        .toast-message {
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 18px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+/*        form upgrade changes*/
+    </style>
+</head>
+
+<body>
+    <div class="logo" id="log_box">
+        <img src="./img/xypher_logo.png" alt="" style="height: 100%;" />Xyphers.AI
+    </div>
+
+    <!--landing box-->
+    <div class="login-card" id="card_1">
+        <div class="expired-illustration" id="expiredIllustration">
+            <img src="./img/dis_connect.jpg" alt="Link expired" />
+        </div>
+        <span id="msg_txt"> </span>
+        <a class="btn btn-whatsapp btn_homewht" target="_blank" href="https://api.whatsapp.com/send/?phone=15592490222"
+           style="display: none; margin-top: 15px;">
+            <table style="width: 100%; table-layout: fixed;">
+                <tr>
+                    <td rowspan="2" style="width: 40px;">
+                        <i class="fa-brands fa-whatsapp fa-beat-fade" style="font-size: 30px;"></i>
+                    </td>
+                    <td>
+                        Go to Xyphers.ai
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <small style="font-size: 12px;"> Secure your documents</small>
+                    </td>
+                </tr>
+            </table>
+        </a>
+        <div style="width: 100%; text-align: left; color: #7b818a; font-size: 13px; padding-top: 20px;">
+            <p>
+                Your secure, private space for storing and sharing important documents.
+                <ul>
+                    <li>Encrypted storage</li>
+                    <li>Access anytime, anywhere</li>
+                    <li>Secure sharing with identity verification</li>
+                    <li>Time-limited access links</li>
+                </ul>
+                No apps. No logins. Just secure access.
+            </p>
+        </div>
+    </div>
+    <!--welcome box-->
+
+    <div class="login-card" style="display: none;" id="card_2_1">
+        <div style="width: 100%; text-align: center; padding-top: 30px;">
+            <a class="btn btn-warning" id="btn_webauth">Enable Biometric Login</a>
+        </div>
+        <hr />
+        <!--<div style="width: 100%; text-align: center; padding-top: 10px;">
+            <a class="btn btn-outline-primary" id="btn_skip_webauth">Remind Me Later</a>
+            <a class="btn btn-outline-primary" id="btn_skip_webauth2">Don't Ask Again</a>
+        </div>-->
+        <!--to provide spacing between the buttons--> 
+
+        <div style="width: 100%; text-align: center; padding-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+            <a class="btn btn-outline-primary" id="btn_skip_webauth" style="width: 90%; max-width: 300px;">Remind Me Later</a>
+            <a class="btn btn-outline-primary" id="btn_skip_webauth2" style="width: 90%; max-width: 300px;">Don't Ask Again</a>
+        </div>
+        <div style="width: 100%; text-align: center; color: #e2e2e2; font-size: 13px; padding-top: 20px;">
+            <p id="lbl_webauth_msg"></p>
+        </div>
+
+        <div style="color: #ababab; text-align: left; font-size: 12px;">
+            <h3 style="font-size: 14px; font-weight: bold;">Set Up Biometric Passkey Login</h3>
+            Passkeys provide a faster and more secure way to sign in using your device's built-in authentication
+            methods.
+            <ul>
+                <li>
+                    A passkey will be created and securely stored on your device or in your device's passkey manager.
+                </li>
+                <li>
+                    You will be able to sign in using your device's fingerprint, face recognition, or screen lock
+                    (PIN/password).
+                </li>
+                <li>
+                    Your biometric data (fingerprint or facial information) is never shared with, transmitted to, or
+                    stored by this application.
+                </li>
+                <li>Authentication is performed securely by your device and operating system.</li>
+                <li>
+                    The passkey is unique to your account and helps protect against password theft and phishing attacks.
+                </li>
+                <li>
+                    Depending on your device and account settings, the passkey may be synchronized across your trusted
+                    devices through your platform provider.
+                </li>
+                <li>
+                    Anyone who can successfully unlock this device using an enrolled fingerprint, face profile, or
+                    device PIN/password may be able to access your account using this passkey.
+                </li>
+                <li>
+                    If you remove the passkey from your device or passkey manager, you may need to register a new
+                    passkey to continue using passkey login.
+                </li>
+                <li>You are responsible for keeping your device and screen lock credentials secure.</li>
+            </ul>
+            By clicking <strong>"Enable Biometric Login"</strong>, you authorize the creation and registration of a
+            passkey for your account on this device.
+
+        </div>
+
+
+    </div>
+
+    <div class="login-card" style="display: none;" id="card_2">
+        <!--<div class="userinfo">
+            <table style="width: 100%;">
+                <tr>
+                    <td rowspan="2" style="font-size: 15px;">
+                       <i class="fa-solid fa-user-shield"></i>
+                    </td>
+                    <td>
+                       Vinod Kumar
+                    </td>
+                </tr>
+                <tr><td>
+                    <small class="number_user" style="font-size: 11px;"> </small>
+                </td></tr>
+            </table>
+        </div> -->
+        <div id="icon_vault">
+            <img src="./img/login_bg.jpg" alt="" />
+        </div>
+        <div class="subtitle">
+            <span class="username_txt"></span> Verify in WhatsApp to unlock your browser vault
+        </div>
+
+        <a id="whatsappLogin" class="btn btn-whatsapp" target="_blank">
+            <table style="width: 100%;">
+                <tr>
+                    <td rowspan="2">
+                        <i class="fa-brands fa-whatsapp fa-beat-fade" style="font-size: 30px;"></i>
+                    </td>
+                    <td>
+                        Verify via WhatsApp
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <small style="font-size: 12px;">
+                            <span class="number_user"></span>
+                        </small>
+                    </td>
+                </tr>
+            </table>
+        </a>
+
+        <div class="footer-text">
+            <p class="subtitle">
+                This link is short-lived. Complete WhatsApp verification from the same number that
+                received the vault link.
+            </p>
+        </div>
+    </div>
+    <!--home box-->
+    <div class="login-card-doc" id="card_doc" style="display: none;">
+        <div style="width: 100%; display: inline-table;border-bottom: 1px solid #304567;">
+            <div style="display: inline-table;color: rgb(238, 238, 238); font-size:16px; float: left;">
+                <table>
+                    <tr>
+                        <td style="padding: 5px;"><i class="fa-solid fa-circle-user"></i></td>
+                        <td><span class="username_txt"></span></td>
+                    </tr>
+                </table>
+            </div>
+            <div style="float:right; display:flex; align-items:center; gap:10px;">
+                <a id="show_upgrade" style="background:linear-gradient(135deg,#6366f1,#8b5cf6); color:#fff; font-size:12px; padding:4px 12px; border-radius:20px; font-weight:600; cursor:pointer;">
+                    👑 Upgrade
+                </a>
+                <a id="show_upgrade_pro" class="header_upgrade_pro" style="display:none; background:#0f172a; border:1px solid #6366f1; color:#c4b5fd; font-size:12px; padding:4px 12px; border-radius:20px; font-weight:600; cursor:pointer;">
+                    👑 <span id="headerPlanLabel">Pro</span>
+                </a>
+                <div id="show_setting" style="width:30px; height: 30px; font-size: 20px;   float:right;">
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex overflow-auto gap-3 p-2 folder_menu">
+            <div class="card active btn_tab_" id="mydoc_box" data-id="card_doc_own_box" data-type="folder">
+                <div class="card-body">
+                    <i class="fa-solid fa-folder-open" style="color: rgb(255, 212, 59);"></i><br>
+                </div>
+                <div class="card_title">My Doc</div>
+            </div>
+
+            <div class="card btn_tab_" id="sharedoc_box" data-id="card_doc_shared_box" data-type="folder">
+                <div class="card-body">
+                    <i class="fa-solid fa-folder" style="color: rgb(255, 212, 59);"></i><br>
+                </div>
+                <div class="card_title">Shared</div>
+            </div>
+        </div>
+
+        <div id="card_doc_own_box">
+            <div class="row" style="padding: 5px 0; background-color: #0f172a; border-radius: 15px;">
+                <div class="col-4">
+                    <div style="width: 100%; height: 35px; font-size: 18px;padding-top: 5px;">
+                        Files
+                        <span class="badge text-bg-success ttl_docs">0</span>
+                    </div>
+                </div>
+                <div class="col-8">
+                    <div class="input-group mb-12">
+                        <input type="text" class="form-control search_keyup" placeholder="Search File"
+                               aria-label="Search File" aria-describedby="search_btn_own">
+                        <a class="btn btn-outline-secondary" id="search_btn_own">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div id="item_box_list">
+                <ul class="list-group" id="item_box_list_li">
+                </ul>
+            </div>
+            <div id="share_btns">
+                <div class="row">
+                    <div class="col-6">
+                        <a class="btn btn-primary btn_share_docs" style="width: 100%;">
+                            <i class="fa-solid fa-share-nodes font_size_bg"></i><br />Share file(s)
+                        </a>
+                    </div>
+                    <!-- <div class="col-3">
+                       <a class="btn btn-warning" style="width: 100%; color:#fff">
+                           <i class="fa-solid fa-folder-plus font_size_bg"></i><br/>Group
+                       </a>
+                    </div> -->
+                    <div class="col-6">
+                        <a class="btn btn-danger btn_docs_delete" style="width: 100%;">
+                            <i class="fa-solid fa-trash-can font_size_bg"></i><br />Delete
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div id="card_doc_shared_box" style="display: none;">
+            <div class="btn-group" role="group" style="width: 100%;">
+                <a class="btn btn-outline-primary active btn_tab_" data-id="item_box_list_shared_acc"
+                   data-type="btn">Shared <span class="badge text-bg-warning" id="doc_cnt_1"></span></a>
+                <a class="btn btn-outline-primary btn_tab_" data-id="item_box_list_shared_req" data-type="btn">
+                    Requested
+                    <span class="badge text-bg-warning" id="doc_cnt_2"></span>
+                </a>
+            </div>
+            <div id="item_box_list_shared_acc">
+
+            </div>
+            <div id="item_box_list_shared_req" style="display:none;">
+
+            </div>
+        </div>
+
+    </div>
+
+    <!--share box
+    <div class="login-card-doc" id="card_doc_share" style="display: none;">
+        <div style="width: 100%; display: inline-table;border-bottom: 1px solid #304567;">
+            <div style="display: inline-table;color: rgb(238, 238, 238); font-size:16px; float: left;">
+                <table>
+                    <tr>
+                        <td style="padding: 5px;"><i class="fa-solid fa-circle-user"></i></td>
+                        <td>Documnet list</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+        <div class="d-flex overflow-auto gap-3 p-2">
+            <div class="card ">
+                <div class="card-body">
+                    <i class="fa-solid fa-folder-open" style="color: rgb(255, 212, 59);"></i><br>
+                </div>
+                <div class="card_title">All</div>
+            </div>
+
+        </div>
+        <div class="row" style="padding: 10px 0;    background-color: #0f172a;    border-radius: 15px;">
+            <div class="col-4">
+                <div style="width: 100%; height: 35px; font-size: 18px;padding-top: 10px;">
+                    Files
+                    <span class="badge text-bg-success ttl_docs">0</span>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="input-group mb-12">
+                    <input type="text" class="form-control  search_keyup" placeholder="Search File"  aria-label="Search File" aria-describedby="search_btn_shr">
+                    <a class="btn btn-outline-secondary" id="search_btn_shr"><i class="fa-solid fa-magnifying-glass"></i> </a>
+                </div>
+            </div>
+        </div>
+        <div id="item_box_list2">
+            <ul class="list-group" id="item_box_list_li_shared">
+            </ul>
+        </div>
+    </div>-->
+    <!--share 2 box-->
+    <div class="login-card-share" id="card_share" style="display: none;">
+        <div style="width: 100%; display: inline-table;border-bottom: 1px solid #304567;">
+            <div style="display: inline-table;color: rgb(238, 238, 238); font-size:16px; float: left;">
+                <table>
+                    <tr>
+                        <td style="padding: 5px;"><i class="fa-solid fa-share-nodes"></i></td>
+                        <td>Share <span id="cnt_shrdoc"></span></td>
+                    </tr>
+                </table>
+            </div>
+            <div id="cnl_box_share" style="width:30px; height: 30px; font-size: 20px; cursor: pointer;  float:right;">
+                <i class="fa-regular fa-circle-xmark"></i>
+            </div>
+        </div>
+
+        <div class="row g-3" id="form_link">
+            <h2 style="padding-top: 20px;">Create secure share links</h2>
+            <div class="col-12" style="text-align: left;">
+                <table style="width: 100%;">
+                    <tr>
+                        <td colspan="2">
+                            <label for="txt_whtnumber" class="form-label">Recipient WhatsApp number</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 100px;">
+                            <div class="ddl_countrycode">
+                                <div class="txt_countrycode" data-id="0">
+                                    ISD Code
+                                </div>
+                                <div class="icon_ddl">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <input type="tel" class="form-control" id="txt_whtnumber" placeholder="Phone number" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="col-12" style="text-align: left;    margin-top: 25px;">
+                <label for="txt_email" class="form-label">Recipient email (optional)</label>
+                <input type="email" class="form-control" id="txt_email" placeholder="recipient@example.com" />
+            </div>
+            <div class="col-6 hr_cls1 bdr_box" style="text-align: left;  padding-top: 10px;  margin-top: 25px;">
+                <input type="radio" class="chk_hrs_radio" name="expiringtype" id="chk_expire_hr" value="hrs"
+                       checked="checked" /> <label for="chk_expire_hr" class="form-label">Expiry (hours)</label>
+                <input type="number" class="form-control" id="txt_hrs" value="24" placeholder="" />
+            </div>
+            <div class="col-6 hr_cls2 " style="text-align: left;  padding-top: 10px;  margin-top: 25px;">
+                <input type="radio" class="chk_hrs_radio" name="expiringtype" id="chk_expire_all" value="forever" />
+                <label for="chk_expire_all" class="form-label">Forever</label>
+                <input type="text" class="form-control" id="txt_views" disabled="disabled" value="Forever Shared"
+                       placeholder="" />
+            </div>
+            <div class="col-12 " style="    margin-top: 25px;">
+                <a class="btn btn-whatsapp" id="btn_get_link">Create Secure Link</a>
+                <span id="err_txt" style="color: #fff;"></span>
+            </div>
+        </div>
+
+
+        <div id="link_box">
+            <table class="link_tbl1">
+                <tr>
+                    <td>
+                        <i style="font-size: 65px;" class="fa-solid fa-circle-check fa-beat-fade"></i>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Share Link Generated!</td>
+                </tr>
+            </table>
+            <div class="link_box_txt1">
+                <table class="link_tbl2">
+                    <tr>
+                        <td id="link_txt">
+                        </td>
+                        <td style="width:70px;">
+                            <a class="btn btn-lg btn-outline-light" style="color: #333;" id="copy_btn">
+                                <i class="fa-regular fa-copy"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <div class="btns_grp">
+                <p id="txt_det_share"></p>
+                <a class="btn btn-whatsapp" id="send_whts" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Send
+                    Via WhatsApp
+                </a>
+                <a class="btn btn-primary" id="send_email" target="_blank">
+                    <i class="fa-solid fa-envelope"></i> Send Via
+                    Email
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+    <!--setting box-->
+    <div class="login-card-doc" id="card_setting" style="display: none;overflow: auto;">
+
+        <div style="width: 100%; display: inline-table;border-bottom: 1px solid #304567; margin-bottom: 25px;">
+            <table style=" color: rgb(238, 238, 238); font-size:16px; width: 100%; table-layout: fixed; text-align: center;">
+                <tr>
+                    <td style="padding: 5px; width: 50px;">
+                        <div id="cnl_box_setting"
+                             style="width:30px; height: 30px; font-size: 20px; cursor: pointer;  float:right;">
+                            <i class="fa-solid fa-arrow-left"></i>
+                    </td>
+                    <td>Settings & Logs</td>
+                    <td style="padding: 5px; width: 50px;">
+                        <div id="logout_btn"
+                             style="width:30px; height: 30px; font-size: 20px; cursor: pointer;  float:right;">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+        <div style="width: 100%; background-color: #f4f4f4; color: #333; padding: 20px; border-radius: 20px;margin-bottom: 15px;">
+            <table style="font-size:16px; width: 100%; table-layout: fixed; text-align: left;">
+                <tr>
+                    <td style="width: 40px;" rowspan="2"><i style="font-size: 20px; color: #25D366;" class="fa-solid fa-bell"></i></td>
+                    <td>Reminder Notifications</td>
+                    <td style="width: 60px;" rowspan="2"><i id="reminder_toggle" style="font-size: 40px; color: #a4a4a4;" class="fa-solid fa-toggle-on"></i></td>
+                </tr>
+                <tr>
+                    <td>
+                        Get notified before documents expire
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="width: 100%; margin-bottom: 20px; text-align: center; display: none;" id="bio_box_setting">
+            <a class="btn btn-primary">Enable Biometric Login</a>
+        </div>
+
+        <p>Documents Expiring Soon</p>
+        <div style="width: 100%; color: #fcfcfc; padding: 20px; border-radius: 20px; border: 1px solid #7f9a89;margin-bottom: 25px;">
+            <table style="  font-size:16px; width: 100%; table-layout: fixed; text-align: center;">
+                <tr>
+                    <td style="padding: 20px 0;">
+                        <i style="font-size: 55px; color: #25D366;" class="fa-solid fa-bell"></i>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-size: 20px;">
+                        All Clear!
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-size: 15px; color: #aaa;">
+                        No documents are expiring in the next 90 days
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>Active and historic shares</p>
+        <div id="share_old" style="width: 100%; text-align: left;  color: #fcfcfc; padding: 20px; border-radius: 20px; border: 1px solid #7f9a89;margin-bottom: 25px;">
+
+        </div>
+
+        <!-- NOMINEES SECTION -->
+        <p>Nominees</p>
+        <div id="nominees_box" style="width: 100%; color: #fcfcfc; padding: 20px; border-radius: 20px; border: 1px solid #7f9a89; margin-bottom: 25px;">
+
+            <div style="font-size: 11px; letter-spacing: 1px; color: #94a3b8; margin-bottom: 6px;">NOMINEES</div>
+            <div style="font-size: 17px; font-weight: 600; margin-bottom: 4px;">
+                My Nominees <span id="nominee_count_lbl">(0 of 3 max)</span>
+            </div>
+
+            <div style="margin-bottom: 12px; margin-top: 14px;">
+                <label style="font-size: 13px; color: #94a3b8; margin-bottom: 5px; display:block;">Nominee Phone Number</label>
+                <input type="tel" class="form-control" id="txt_nominee_phone" placeholder="+919453777109" />
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <label style="font-size: 13px; color: #94a3b8; margin-bottom: 5px; display:block;">Nominee Name (optional)</label>
+                <input type="text" class="form-control" id="txt_nominee_name" placeholder="e.g. John Doe" />
+            </div>
+
+            <a class="btn btn-whatsapp" id="btn_invite_nominee" style="margin-bottom: 10px; width: 100%;">Invite Nominee</a>
+            <div id="nominee_err_txt" style="color: #f87171; font-size: 13px; margin: 6px 0 8px 0;"></div>
+
+            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 14px;">Add up to 3 nominees to grant full vault access.</p>
+            <div id="nominee_list_box">
+                <div id="nominee_empty_txt" style="font-size: 13px; color: #64748b; text-align: center; padding: 10px 0;">
+                    No nominees registered yet.
+                </div>
+                <ul class="list-group" id="nominee_list_ul" style="padding-bottom: 0;"></ul>
+            </div>
+
+        </div>
+
+        <p>Nominee Invitations</p>
+        <div id="nominee_received_box" style="width: 100%; color: #fcfcfc; padding: 20px; border-radius: 20px; border: 1px solid #7f9a89; margin-bottom: 25px;">
+
+            <div style="font-size: 11px; letter-spacing: 1px; color: #94a3b8; margin-bottom: 12px;">LATEST INVITATION</div>
+
+
+            <div id="nominee_received_empty" style="text-align: center; padding: 10px 0;">
+                <i style="font-size: 40px; color: #94a3b8;" class="fa-solid fa-envelope-open-text"></i>
+                <div style="font-size: 14px; color: #64748b; margin-top: 10px;">No invitations received yet.</div>
+            </div>
+            <div id="nominee_received_list">
+            </div>
+
+        </div>
+
+        <!--nominee section end-->
+    </div>
+
+
+    <!--upgrade box-->
+    <div class="login-card-doc" id="card_upgrade" style="display:none; overflow:auto;">
+
+        <div style="width:100%; display:inline-table; border-bottom:1px solid #304567; margin-bottom:20px;">
+            <table style="color:rgb(238,238,238); font-size:16px; width:100%; table-layout:fixed; text-align:center;">
+                <tr>
+                    <td style="padding:5px; width:50px;">
+                        <div id="cnl_box_upgrade" style="width:30px; height:30px; font-size:20px; cursor:pointer; float:left;">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
+                    </td>
+                    <td>Choose Your Plan</td>
+                    <td style="width:50px;"></td>
+                </tr>
+            </table>
+        </div>
+
+        <p style="text-align:center; color:#94a3b8; font-size:13px; margin:0 0 20px 0;">
+            Upgrade to unlock more storage and features
+        </p>
+
+
+        <div style="display:none; width:100%; background-color:#0f172a; border:1px solid #375068; border-radius:16px; padding:16px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span id="planBadge" class="plan-badge plan-badge--free">Free</span>
+                <span id="usageText" style="font-size:12px; color:#94a3b8;">0 of 50 files</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-bar-fill" id="usageBarFill"></div>
+            </div>
+            <div id="planHint" style="font-size:12px; color:#94a3b8; margin-top:8px;"></div>
+            <div id="activeSubDetails" style="display:none; margin-top:10px; font-size:12px; color:#cbd5e1;">
+                Renews / expires on <span id="expiryDateText"></span>
+            </div>
+        </div>
+
+
+        <!-- FREE PLAN -->
+        <div style="width:100%; background-color:#0f172a; border:1px solid #375068; border-radius:16px; padding:20px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div>
+                    <div style="font-size:20px; font-weight:700;">Free</div>
+                    <div style="font-size:24px; font-weight:800; margin-top:4px;">
+                        ₹0 <span style="font-size:13px; font-weight:400; color:#94a3b8;">/ forever</span>
+                    </div>
+                </div>
+                <div style="font-size:35px;">📁</div>
+            </div>
+            <!--<hr style="border:none; border-top:1px solid #375068; margin-bottom:12px;">-->
+            <ul style="list-style:none; padding:0; margin:0; color:#cbd5e1; font-size:13px;">
+                <li style="padding:6px 0; border-bottom:1px solid #1e3a5f; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-check" style="color:#25d366;"></i>Upload up to 50 documents
+                </li>
+            </ul>
+            <div id="freePlanBtn" style="width:100%; margin-top:16px; background:#1e293b; color:#64748b; border:1px solid #375068; border-radius:10px; padding:11px; font-weight:600; text-align:center; font-size:14px;">
+                Current Plan
+            </div>
+        </div>
+
+
+        <div id="upgradeActions">
+            <!-- PRO MONTHLY -->
+            <div style="width:100%; background-color:#0f172a; border:2px solid #6366f1; border-radius:16px; padding:20px; margin-bottom:16px; position:relative;">
+                <div style="position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:#6366f1; color:#fff; font-size:11px; font-weight:700; padding:4px 14px; border-radius:20px; white-space:nowrap;">
+                    ⭐ RECOMMENDED
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; margin-top:8px;">
+                    <div>
+                        <div style="font-size:20px; font-weight:700;">Pro Monthly</div>
+                        <div style="font-size:24px; font-weight:800; margin-top:4px;">
+                            ₹249 <span style="font-size:13px; font-weight:400; color:#94a3b8;">/ month</span>
+                        </div>
+                    </div>
+                    <div style="font-size:35px;">👑</div>
+                </div>
+                <!--<hr style="border:none; border-top:1px solid #375068; margin-bottom:12px;">-->
+                <ul style="list-style:none; padding:0; margin:0; color:#cbd5e1; font-size:13px;">
+                    <li style="padding:6px 0; border-bottom:1px solid #1e3a5f; display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-check" style="color:#25d366;"></i>Upload up to unlimited documents
+                    </li>
+                </ul>
+                <a class="btn btn-whatsapp" id="btn_upgrade_monthly" data-cycle="Monthly"
+                   style="width:100%; margin-top:16px; border-radius:10px; padding:12px; font-weight:700; font-size:15px; text-align:center; display:block; cursor:pointer;">
+                    👑 Upgrade to Pro Monthly
+                </a>
+            </div>
+
+            <!-- PRO YEARLY -->
+            <div style="width:100%; background-color:#0f172a; border:1px solid #f59e0b; border-radius:16px; padding:20px 12px; margin-bottom:16px; position:relative;">
+                <div style="position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:#f59e0b; color:#fff; font-size:11px; font-weight:700; padding:4px 14px; border-radius:20px; white-space:nowrap;">
+                    🔥 SAVE 20%
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; margin-top:8px;">
+                    <div>
+                        <div style="font-size:20px; font-weight:700;">Pro Yearly</div>
+                        <div style="font-size:24px; font-weight:800; margin-top:4px;">
+                            ₹2390 <span style="font-size:13px; font-weight:400; color:#94a3b8;">/ year</span>
+                        </div>
+                        <div style="font-size:12px; color:#94a3b8; margin-top:2px;">
+                            <s style="color:#f87171;">₹2988</s> &nbsp;₹199/month billed yearly
+                        </div>
+                    </div>
+                    <div style="font-size:35px;">👑</div>
+                </div>
+                <!--<hr style="border:none; border-top:1px solid #375068; margin-bottom:12px;">-->
+                <ul style="list-style:none; padding:0; margin:0; color:#cbd5e1; font-size:13px;">
+                    <li style="padding:6px 0; border-bottom:1px solid #1e3a5f; display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-check" style="color:#25d366;"></i>Upload up to unlimited documents
+                    </li>
+                </ul>
+                <a class="btn btn-whatsapp" id="btn_upgrade_yearly" data-cycle="Yearly"
+                   style="width:100%; margin-top:16px; background:#f59e0b; border-radius:10px; padding:12px; font-weight:700; font-size:15px; text-align:center; display:block; cursor:pointer;">
+                    👑 Upgrade to Pro Yearly
+                </a>
+            </div>
+            </div>
+
+            <div style="text-align:center; font-size:12px; color:#64748b; margin-bottom:30px;">
+                <i class="fa-solid fa-shield-halved" style="margin-right:4px;"></i>
+                Your documents stay safe during any plan change
+            </div>
+            <p style="margin: 0 0 10px 0; color:#e2e2e2;">Billing History</p>
+            <div style="width:100%; background-color:#0f172a; border:1px solid #375068; border-radius:16px; padding:10px 16px; margin-bottom:30px;">
+                <ul class="list-group" id="paymentList" style="padding-bottom:0;"></ul>
+            </div>
+
+        </div>
+        <!--end upgrade box-->
+
+
+        <div id="ddl_box_country">
+            <div class="main_box_country">
+                <div class="main_box_country_head">
+                    <input type="text" class="form-control" placeholder="Search country" id="txt_country_search" />
+                </div>
+                <div class="main_box_country_body">
+                    <ul>
+                        <li data-code="ISN Code">select your country</li>
+                        <li data-code="+93">Afghanistan (+93)</li>
+                        <li data-code="+355">Albania (+355)</li>
+                        <li data-code="+213">Algeria (+213)</li>
+                        <li data-code="+376">Andorra (+376)</li>
+                        <li data-code="+244">Angola (+244)</li>
+                        <li data-code="+54">Argentina (+54)</li>
+                        <li data-code="+374">Armenia (+374)</li>
+                        <li data-code="+61">Australia (+61)</li>
+                        <li data-code="+43">Austria (+43)</li>
+                        <li data-code="+994">Azerbaijan (+994)</li>
+                        <li data-code="+1-242">Bahamas (+1-242)</li>
+                        <li data-code="+973">Bahrain (+973)</li>
+                        <li data-code="+880">Bangladesh (+880)</li>
+                        <li data-code="+1-246">Barbados (+1-246)</li>
+                        <li data-code="+375">Belarus (+375)</li>
+                        <li data-code="+32">Belgium (+32)</li>
+                        <li data-code="+501">Belize (+501)</li>
+                        <li data-code="+229">Benin (+229)</li>
+                        <li data-code="+975">Bhutan (+975)</li>
+                        <li data-code="+591">Bolivia (+591)</li>
+                        <li data-code="+387">Bosnia and Herzegovina (+387)</li>
+                        <li data-code="+267">Botswana (+267)</li>
+                        <li data-code="+55">Brazil (+55)</li>
+                        <li data-code="+673">Brunei (+673)</li>
+                        <li data-code="+359">Bulgaria (+359)</li>
+                        <li data-code="+226">Burkina Faso (+226)</li>
+                        <li data-code="+257">Burundi (+257)</li>
+                        <li data-code="+855">Cambodia (+855)</li>
+                        <li data-code="+237">Cameroon (+237)</li>
+                        <li data-code="+1">Canada (+1)</li>
+                        <li data-code="+238">Cape Verde (+238)</li>
+                        <li data-code="+236">Central African Republic (+236)</li>
+                        <li data-code="+235">Chad (+235)</li>
+                        <li data-code="+56">Chile (+56)</li>
+                        <li data-code="+86">China (+86)</li>
+                        <li data-code="+57">Colombia (+57)</li>
+                        <li data-code="+269">Comoros (+269)</li>
+                        <li data-code="+242">Congo (+242)</li>
+                        <li data-code="+506">Costa Rica (+506)</li>
+                        <li data-code="+385">Croatia (+385)</li>
+                        <li data-code="+53">Cuba (+53)</li>
+                        <li data-code="+357">Cyprus (+357)</li>
+                        <li data-code="+420">Czech Republic (+420)</li>
+                        <li data-code="+45">Denmark (+45)</li>
+                        <li data-code="+253">Djibouti (+253)</li>
+                        <li data-code="+1-767">Dominica (+1-767)</li>
+                        <li data-code="+1-809">Dominican Republic (+1-809)</li>
+                        <li data-code="+593">Ecuador (+593)</li>
+                        <li data-code="+20">Egypt (+20)</li>
+                        <li data-code="+503">El Salvador (+503)</li>
+                        <li data-code="+240">Equatorial Guinea (+240)</li>
+                        <li data-code="+291">Eritrea (+291)</li>
+                        <li data-code="+372">Estonia (+372)</li>
+                        <li data-code="+268">Eswatini (+268)</li>
+                        <li data-code="+251">Ethiopia (+251)</li>
+                        <li data-code="+679">Fiji (+679)</li>
+                        <li data-code="+358">Finland (+358)</li>
+                        <li data-code="+33">France (+33)</li>
+                        <li data-code="+241">Gabon (+241)</li>
+                        <li data-code="+220">Gambia (+220)</li>
+                        <li data-code="+995">Georgia (+995)</li>
+                        <li data-code="+49">Germany (+49)</li>
+                        <li data-code="+233">Ghana (+233)</li>
+                        <li data-code="+30">Greece (+30)</li>
+                        <li data-code="+1-473">Grenada (+1-473)</li>
+                        <li data-code="+502">Guatemala (+502)</li>
+                        <li data-code="+224">Guinea (+224)</li>
+                        <li data-code="+245">Guinea-Bissau (+245)</li>
+                        <li data-code="+592">Guyana (+592)</li>
+                        <li data-code="+509">Haiti (+509)</li>
+                        <li data-code="+504">Honduras (+504)</li>
+                        <li data-code="+36">Hungary (+36)</li>
+                        <li data-code="+354">Iceland (+354)</li>
+                        <li data-code="+91">India (+91)</li>
+                        <li data-code="+62">Indonesia (+62)</li>
+                        <li data-code="+98">Iran (+98)</li>
+                        <li data-code="+964">Iraq (+964)</li>
+                        <li data-code="+353">Ireland (+353)</li>
+                        <li data-code="+972">Israel (+972)</li>
+                        <li data-code="+39">Italy (+39)</li>
+                        <li data-code="+1-876">Jamaica (+1-876)</li>
+                        <li data-code="+81">Japan (+81)</li>
+                        <li data-code="+962">Jordan (+962)</li>
+                        <li data-code="+7">Kazakhstan (+7)</li>
+                        <li data-code="+254">Kenya (+254)</li>
+                        <li data-code="+686">Kiribati (+686)</li>
+                        <li data-code="+965">Kuwait (+965)</li>
+                        <li data-code="+996">Kyrgyzstan (+996)</li>
+                        <li data-code="+856">Laos (+856)</li>
+                        <li data-code="+371">Latvia (+371)</li>
+                        <li data-code="+961">Lebanon (+961)</li>
+                        <li data-code="+266">Lesotho (+266)</li>
+                        <li data-code="+231">Liberia (+231)</li>
+                        <li data-code="+218">Libya (+218)</li>
+                        <li data-code="+423">Liechtenstein (+423)</li>
+                        <li data-code="+370">Lithuania (+370)</li>
+                        <li data-code="+352">Luxembourg (+352)</li>
+                        <li data-code="+261">Madagascar (+261)</li>
+                        <li data-code="+265">Malawi (+265)</li>
+                        <li data-code="+60">Malaysia (+60)</li>
+                        <li data-code="+960">Maldives (+960)</li>
+                        <li data-code="+223">Mali (+223)</li>
+                        <li data-code="+356">Malta (+356)</li>
+                        <li data-code="+692">Marshall Islands (+692)</li>
+                        <li data-code="+222">Mauritania (+222)</li>
+                        <li data-code="+230">Mauritius (+230)</li>
+                        <li data-code="+52">Mexico (+52)</li>
+                        <li data-code="+691">Micronesia (+691)</li>
+                        <li data-code="+373">Moldova (+373)</li>
+                        <li data-code="+377">Monaco (+377)</li>
+                        <li data-code="+976">Mongolia (+976)</li>
+                        <li data-code="+382">Montenegro (+382)</li>
+                        <li data-code="+212">Morocco (+212)</li>
+                        <li data-code="+258">Mozambique (+258)</li>
+                        <li data-code="+95">Myanmar (+95)</li>
+                        <li data-code="+264">Namibia (+264)</li>
+                        <li data-code="+674">Nauru (+674)</li>
+                        <li data-code="+977">Nepal (+977)</li>
+                        <li data-code="+31">Netherlands (+31)</li>
+                        <li data-code="+64">New Zealand (+64)</li>
+                        <li data-code="+505">Nicaragua (+505)</li>
+                        <li data-code="+227">Niger (+227)</li>
+                        <li data-code="+234">Nigeria (+234)</li>
+                        <li data-code="+850">North Korea (+850)</li>
+                        <li data-code="+389">North Macedonia (+389)</li>
+                        <li data-code="+47">Norway (+47)</li>
+                        <li data-code="+968">Oman (+968)</li>
+                        <li data-code="+92">Pakistan (+92)</li>
+                        <li data-code="+680">Palau (+680)</li>
+                        <li data-code="+507">Panama (+507)</li>
+                        <li data-code="+675">Papua New Guinea (+675)</li>
+                        <li data-code="+595">Paraguay (+595)</li>
+                        <li data-code="+51">Peru (+51)</li>
+                        <li data-code="+63">Philippines (+63)</li>
+                        <li data-code="+48">Poland (+48)</li>
+                        <li data-code="+351">Portugal (+351)</li>
+                        <li data-code="+974">Qatar (+974)</li>
+                        <li data-code="+40">Romania (+40)</li>
+                        <li data-code="+7">Russia (+7)</li>
+                        <li data-code="+250">Rwanda (+250)</li>
+                        <li data-code="+1-869">Saint Kitts and Nevis (+1-869)</li>
+                        <li data-code="+1-758">Saint Lucia (+1-758)</li>
+                        <li data-code="+1-784">Saint Vincent (+1-784)</li>
+                        <li data-code="+685">Samoa (+685)</li>
+                        <li data-code="+378">San Marino (+378)</li>
+                        <li data-code="+239">Sao Tome (+239)</li>
+                        <li data-code="+966">Saudi Arabia (+966)</li>
+                        <li data-code="+221">Senegal (+221)</li>
+                        <li data-code="+381">Serbia (+381)</li>
+                        <li data-code="+248">Seychelles (+248)</li>
+                        <li data-code="+232">Sierra Leone (+232)</li>
+                        <li data-code="+65">Singapore (+65)</li>
+                        <li data-code="+421">Slovakia (+421)</li>
+                        <li data-code="+386">Slovenia (+386)</li>
+                        <li data-code="+677">Solomon Islands (+677)</li>
+                        <li data-code="+252">Somalia (+252)</li>
+                        <li data-code="+27">South Africa (+27)</li>
+                        <li data-code="+82">South Korea (+82)</li>
+                        <li data-code="+211">South Sudan (+211)</li>
+                        <li data-code="+34">Spain (+34)</li>
+                        <li data-code="+94">Sri Lanka (+94)</li>
+                        <li data-code="+249">Sudan (+249)</li>
+                        <li data-code="+597">Suriname (+597)</li>
+                        <li data-code="+46">Sweden (+46)</li>
+                        <li data-code="+41">Switzerland (+41)</li>
+                        <li data-code="+963">Syria (+963)</li>
+                        <li data-code="+886">Taiwan (+886)</li>
+                        <li data-code="+992">Tajikistan (+992)</li>
+                        <li data-code="+255">Tanzania (+255)</li>
+                        <li data-code="+66">Thailand (+66)</li>
+                        <li data-code="+228">Togo (+228)</li>
+                        <li data-code="+676">Tonga (+676)</li>
+                        <li data-code="+1-868">Trinidad and Tobago (+1-868)</li>
+                        <li data-code="+216">Tunisia (+216)</li>
+                        <li data-code="+90">Turkey (+90)</li>
+                        <li data-code="+993">Turkmenistan (+993)</li>
+                        <li data-code="+688">Tuvalu (+688)</li>
+                        <li data-code="+256">Uganda (+256)</li>
+                        <li data-code="+380">Ukraine (+380)</li>
+                        <li data-code="+971">United Arab Emirates (+971)</li>
+                        <li data-code="+44">United Kingdom (+44)</li>
+                        <li data-code="+1">United States (+1)</li>
+                        <li data-code="+598">Uruguay (+598)</li>
+                        <li data-code="+998">Uzbekistan (+998)</li>
+                        <li data-code="+678">Vanuatu (+678)</li>
+                        <li data-code="+379">Vatican City (+379)</li>
+                        <li data-code="+58">Venezuela (+58)</li>
+                        <li data-code="+84">Vietnam (+84)</li>
+                        <li data-code="+967">Yemen (+967)</li>
+                        <li data-code="+260">Zambia (+260)</li>
+                        <li data-code="+263">Zimbabwe (+263)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="infopopup">
+            <div class="modalcontent">
+                <div class="modalheader">
+                    <span class="modaltitle"></span>
+                    <a class="modalclose"><i class="fa-regular fa-circle-xmark"></i></a>
+                </div>
+                <div class="modalbody">
+
+                </div>
+
+            </div>
+        </div>
+
+        <div id="loader" class="spinner-border text-light"></div>
+        <script src="./js/webauthn.js?1"></script>
+        <script src="./js/main.js?11"></script>
+
+
+</body>
+
+</html>
